@@ -5,6 +5,7 @@
 \usepackage{graphicx}
 \usepackage{microtype}
 \usepackage{multirow}
+\usepackage{placeins}
 
 \newcommand{\TECH}{\textit{RLReviewer}}
 
@@ -12,6 +13,7 @@
 \renewcommand{\thetable}{S\arabic{table}}
 
 \makeatletter
+\def\input@path{{supplement/}}
 \setlength{\@fptop}{0pt}
 \setlength{\@dblfptop}{0pt}
 \makeatother
@@ -23,16 +25,16 @@
 
 \hypersetup{
   pdftitle={Supplementary Material for RLReviewer},
-  pdfsubject={Replication package supplementary material}
+  pdfsubject={Sensitivity analysis on sampled and human-verified test cases}
 }
 
 \begin{document}
 
-\title{Supplementary Material for RLReviewer: Structured Code Review Comment
+\title[Supplementary Material for RLReviewer]{Supplementary Material for RLReviewer: Structured Code Review Comment
 Generation with Verification-Guided Reinforcement Learning}
 
 \maketitle
 
-\input{supplement/robustness_to_ground_truth_noise}
+\input{sensitivity_analysis}
 
 \end{document}

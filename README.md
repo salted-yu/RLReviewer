@@ -32,10 +32,12 @@ RLReviewer/
 ├── supplement/
 │   ├── supplementary_material.pdf
 │   ├── supplementary_material.tex
-│   ├── robustness_to_ground_truth_noise.tex
-│   ├── table_human_verified_overall.tex
-│   ├── table_human_verified_by_rule_dimension.tex
-│   └── table_reward_function_ablation.tex
+│   ├── sensitivity_analysis.tex
+│   ├── overall.tex
+│   ├── rule_dimension-384.tex
+│   ├── rule_dimension-351.tex
+│   ├── reward_384.tex
+│   └── reward_351.tex
 └── README.md
 ```
 
@@ -74,7 +76,7 @@ The SFT and RL environments are intentionally documented separately because thei
 
 ## Supplementary Material
 
-The supplementary material reports the robustness analysis on 351 human-verified test cases. It includes the overall comparison with baselines, results by rule dimension, and the reward-function ablation.
+The supplementary material presents a sensitivity analysis comparing the 384 test cases sampled for the test-set sanity check with the 351 cases whose ground-truth labels were manually verified as correct. It includes the overall comparison with baselines, results across rule dimensions, and the reward-function analysis. This analysis examines the robustness of the conclusions on the human-verified subset without establishing a causal effect of removing incorrect ground truth.
 
 **[View the compiled supplementary material (PDF)](supplement/supplementary_material.pdf)**
 
