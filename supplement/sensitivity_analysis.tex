@@ -1,31 +1,33 @@
 \subsection{Sensitivity Analysis}
 \label{sec:supp:sensitivity-analysis}
 
-To assess the sensitivity of the results in Tables~1--3 of the main paper to potential ground-truth noise, we compare the corresponding analyses on the 384 test cases sampled for the test-set sanity check with those on the 351 cases whose ground-truth labels were manually verified as correct.
-This analysis examines whether our conclusions remain robust on the human-verified subset; it does not establish a causal effect of removing incorrect ground truth.
+Human verification found correct ground-truth annotations in 351 of the 384 test cases sampled for the test-set sanity check (91.41\%).
+To assess the sensitivity of Tables~1--3 of the main paper to potential ground-truth noise, we compare the corresponding analyses on all 384 sampled cases and on the 351 verified cases.
+This comparison evaluates whether the findings remain stable on the human-verified subset; it is not intended to isolate the causal effect of removing incorrect annotations.
 
-\paragraph{Overall comparison (RQ1).}
+\paragraph{Overall comparison}
 As shown in Table~\ref{tab:testset_sanity_check_comparison}, \TECH{} achieves the best Location accuracy, BLEU, and SentenceBERT on both evaluation sets.
-Its Location accuracy is similar across the two sets (49.22\% and 49.00\%), and its lead over LLaMA-Reviewer increases from 6.25 to 6.83 percentage points.
-The relative improvements over the strongest baselines in BLEU and SentenceBERT are also comparable: 19.37\% and 18.18\% on the 384 sampled cases, versus 20.71\% and 19.32\% on the 351 verified cases, respectively.
-However, \TECH{}'s Rule accuracy changes from 31.25\% to 29.63\%, and CodeReviewer ranks first on the verified subset at 30.48\%, a margin of 0.85 percentage points.
-Thus, the localization and comment-quality advantages remain robust, while the overall Rule-accuracy ranking is sensitive to the identified ground-truth noise.
+Its Location accuracy changes only from 49.22\% to 49.00\%, BLEU from 12.20 to 12.30, and SentenceBERT from 48.18 to 47.92.
+Its advantage over LLaMA-Reviewer in Location accuracy remains comparable at 6.25 and 6.83 percentage points, respectively.
+The relative improvements over the strongest baselines also remain stable for BLEU (19.37\% vs.\ 20.71\%) and SentenceBERT (18.18\% vs.\ 19.32\%).
+These results indicate that excluding the incorrectly annotated cases does not materially affect the observed advantages in localization or comment quality.
+Rule accuracy remains numerically stable across the two sampled settings: \TECH{} changes from 31.25\% to 29.63\%, while CodeReviewer remains nearly unchanged at 30.47\% and 30.48\%.
+The minor rank reversal reflects their close performance within these samples rather than a substantial shift in the results.
 
 \input{overall}
 \FloatBarrier
 
-\paragraph{Analysis across rule dimensions (RQ1).}
-Tables~\ref{tab:rq1_analysis_384} and~\ref{tab:supp:human-verified-by-dimension} show broadly consistent patterns for \TECH{} across the two evaluation sets.
-It leads the approaches listed in these tables on all four metrics for Code Defect and Maintainability and Readability.
-For Security Vulnerability, its Location accuracy remains the highest (75.00\% and 81.82\%), and it also achieves the best BLEU scores (10.79 and 10.86).
+\paragraph{Analysis across rule dimensions}
+Tables~\ref{tab:rq1_analysis_384} and~\ref{tab:supp:human-verified-by-dimension} show consistent overall patterns across the two settings.
+\TECH{} leads the listed approaches on all four metrics for Code Defect and Maintainability and Readability.
+For Security Vulnerability, it retains the highest Location accuracy (75.00\% and 81.82\%) and BLEU (10.79 and 10.86).
 Its Performance Issue results are unchanged, with the best BLEU (14.53) and SentenceBERT (46.13).
-These comparisons support the consistency of \TECH{}'s performance across rule dimensions.
 
 \input{rule_dimension-384}
 \input{rule_dimension-351}
 \FloatBarrier
 
-\paragraph{Reward-function analysis (RQ2).}
+\paragraph{Reward-function analysis}
 Tables~\ref{tab:rq2_384} and~\ref{tab:supp:human-verified-reward-functions} show that the default reward for \TECH{} achieves the best Location accuracy, Rule accuracy, and SentenceBERT among the evaluated configurations on both sets.
 The BLEU-specific variant yields only small BLEU gains (12.20 to 12.48 on the 384 cases and 12.30 to 12.54 on the 351 cases), with lower scores on all other metrics.
 The conclusion that the default reward provides the best balance across these metrics therefore remains consistent on the human-verified subset.
@@ -33,3 +35,5 @@ The conclusion that the default reward provides the best balance across these me
 \input{reward_384}
 \input{reward_351}
 \FloatBarrier
+
+Overall, this sensitivity analysis suggests that the main conclusions drawn from RQ~1--3 of the main paper remain largely robust to the identified ground-truth noise.

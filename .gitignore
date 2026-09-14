@@ -21,3 +21,11 @@
 /code/LLaMA-Factory-main/2-merge_lora.local.yaml
 /code/verl-main/logs/
 /code/verl-main/checkpoints/
+
+# LaTeX build intermediates for supplementary material
+/supplement/*.aux
+/supplement/*.fdb_latexmk
+/supplement/*.fls
+/supplement/*.log
+/supplement/*.out
+/supplement/*.synctex.gz

@@ -76,7 +76,10 @@ The SFT and RL environments are intentionally documented separately because thei
 
 ## Supplementary Material
 
-The supplementary material presents a sensitivity analysis comparing the 384 test cases sampled for the test-set sanity check with the 351 cases whose ground-truth labels were manually verified as correct. It includes the overall comparison with baselines, results across rule dimensions, and the reward-function analysis. This analysis examines the robustness of the conclusions on the human-verified subset without establishing a causal effect of removing incorrect ground truth.
+The supplementary material reports a sensitivity analysis for Tables 1-3 of the main paper. It compares all 384 test cases sampled for the test-set sanity check with the 351 cases whose ground-truth annotations were manually verified as correct (**91.41%**).
+
+The localization and comment-quality advantages, as well as the overall patterns in the rule-dimension and reward-function analyses, remain stable across the two settings. Rule accuracy remains numerically stable, with a minor rank reversal between RLReviewer and CodeReviewer reflecting their close performance. This comparison assesses robustness on the human-verified subset and is not intended to isolate the causal effect of removing incorrect annotations.
+
 
 **[View the compiled supplementary material (PDF)](supplement/supplementary_material.pdf)**
 

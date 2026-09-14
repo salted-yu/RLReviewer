@@ -194,7 +194,9 @@ Then pass exactly one prediction JSONL path to the evaluator:
 python code/evaluation/metric.py /path/to/predictions.jsonl
 ```
 
-The evaluator prints four dataset-level average metrics to the terminal: **Location Accuracy**, **Rule Accuracy**, **BLEU**, and **SentenceBERT**. By default, it loads `sentence-transformers/all-MiniLM-L6-v2`. For offline evaluation or use of a local model, specify the model path through an environment variable without modifying the code:
+The evaluator prints four dataset-level average metrics to the terminal: **Location Accuracy**, **Rule Accuracy**, **BLEU**, and **SentenceBERT**. The printed values are unscaled. Multiply all four outputs by 100 to match the values displayed in the supplementary tables, where the two accuracy metrics are shown as percentages.
+
+By default, the evaluator loads `sentence-transformers/all-MiniLM-L6-v2`. For offline evaluation or use of a local model, specify the model path through an environment variable without modifying the code:
 
 ```bash
 SENTENCE_TRANSFORMER_MODEL=/path/to/all-MiniLM-L6-v2 \
