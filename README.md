@@ -55,6 +55,8 @@ The additional [unseen dataset](https://drive.google.com/file/d/1s0Co3mi4cy75lx4
 
 The repository-level `.gitignore` excludes datasets and common archive formats so that local experimental data are not accidentally committed.
 
+The code and data for human evaluation are available [here](https://drive.google.com/file/d/1hUHLA-lSP4mgCXfNHfeu-sjLD2yBYwpF/view?usp=sharing).
+
 ## Reproducing the Experiments
 
 The complete installation and execution instructions are provided in the [code reproduction guide](code/README.md). That guide documents the bundled framework versions, recommended Python environments, expected directory layout, dataset formats, model paths, and commands for all four stages.
